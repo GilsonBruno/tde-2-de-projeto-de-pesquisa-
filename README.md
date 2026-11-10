@@ -1,64 +1,48 @@
-# StockFlow Manager
+# Gerenciador de Estoque — Padrão DAO
 
-Atividade
-que corresponderá a nota 100% da 2avaliação da disciplina Padrões de Projeto
+Atividade da 2ª avaliação da disciplina **Padrões de Projeto** — Profa. Aline Lopes.
 
+## Informações do projeto
+- **Projeto:** Gerenciador de Estoque (StockFlow Manager)
+- **Disciplina:** Padrões de Projeto — 2ª avaliação
+- **Professora:** Aline Lopes
+- **Linguagem:** Java 11+
+- **Padrão de projeto:** DAO (Data Access Object)
+- **Funcionalidades:** CRUD de produtos (criar, listar, buscar, atualizar e deletar)
+- **Fontes de dados:** memória e arquivo CSV, trocáveis sem alterar a regra de negócio
 
+## Equipe
+- Gilson Bruno Pereira Furtado
+- Matheus Gabriel Santos Silva
 
-Em equipe de 3 componentes realizar a atividade
-abaixo:
+## Descrição
+Aplicação Java que gerencia produtos de um estoque com operações CRUD
+(Criar, Ler, Atualizar, Deletar). Usa o padrão **DAO (Data Access Object)**
+para separar o acesso aos dados da lógica de negócio.
 
-
- 
-
-
-Desenvolva uma aplicação que gerencie uma lista
-de produtos em um estoque. A aplicação deve permitir a realização de operações
-CRUD (Criar, Ler, Atualizar e Deletar) sobre os dados dos produtos.
-
-
-Para facilitar a manutenção e evolução da
-aplicação, é necessário separar as operações de acesso aos dados da lógica de
-negócios. Além disso, se for necessário mudar a fonte de dados no futuro (por
-exemplo, de um banco de dados relacional para um sistema de arquivos), essa
-mudança deve ser feita sem impacto na camada de negócios. Para resolver esse
-problema, utilize o padrão DAO (Data Access Object) ou Hexagonal, que permitirá
-desacoplar a lógica de negócios do acesso aos dados, proporcionando
-flexibilidade na troca de fontes de dados.
-
-
-Demonstre a solução em uma classe Principal,
-onde as operações CRUD funcionem normalmente e a troca da fonte de dados possa
-ser realizada sem modificar a lógica de negócios.
-
-
- 
-
-
-Nota: O Projeto deverá ser realizado na linguagem
-Java, criar um arquivo README.MD (com as informações do projeto e os nomes
-completos dos componentes da equipe), ao final encaminhar o link no github para
-acesso ao projeto no classroom.
-
-Qualquer dúvida quanto a correção da nota falar com a Profa. Aline Lopes.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6830e2c9-5aa6-44da-8ac2-7dc344f9c870).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Estrutura
 ```
+estoque-dao-java/src/br/com/estoque/
+├── Principal.java              # Demonstração (main)
+├── model/Produto.java          # Entidade
+├── dao/ProdutoDAO.java         # Interface DAO (contrato)
+├── dao/ProdutoDAOMemoria.java  # Fonte de dados em memória (simula banco)
+├── dao/ProdutoDAOArquivo.java  # Fonte de dados em arquivo CSV
+└── service/ProdutoService.java # Regras de negócio
+```
+
+## Como o padrão resolve o problema
+- `ProdutoService` depende só da interface `ProdutoDAO`, recebida no construtor.
+- Cada fonte de dados é uma classe que implementa `ProdutoDAO`.
+- Para trocar a fonte (ex.: banco relacional → arquivo), basta passar outra
+  implementação ao serviço. **Nenhuma linha da camada de negócio muda.**
+- Uma nova fonte (ex.: `ProdutoDAOJdbc` com MySQL) só precisa implementar a interface.
+
+## Como executar (Java 11+)
+```bash
+cd estoque-dao-java
+javac -d out $(find src -name "*.java")
+java -cp out br.com.estoque.Principal
+```
+A classe `Principal` executa o mesmo CRUD primeiro em memória e depois em
+arquivo (`produtos.csv`), mostrando a troca da fonte sem alterar o serviço.
