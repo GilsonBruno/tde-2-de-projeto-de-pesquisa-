@@ -14,6 +14,7 @@ Atividade da 2ª avaliação da disciplina **Padrões de Projeto** — Profa. Al
 ## Equipe
 - Gilson Bruno Pereira Furtado
 - Matheus Gabriel Santos Silva
+- Josemias Cardoso Vale
 
 ## Descrição
 Aplicação Java que gerencia produtos de um estoque com operações CRUD
